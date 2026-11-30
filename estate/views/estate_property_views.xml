@@ -41,6 +41,7 @@
                             <field name="x_expected_price"/>
                             <field name="x_selling_price"/>
                             <field name="x_partner_id"/>
+                            <field name="x_country_id"/>
                             <field name="x_user_id"/>
                         </group>
                     </group>
@@ -55,6 +56,7 @@
                                 <field name="x_garden"/>
                                 <field name="x_garden_area" invisible="not x_garden"/>
                                 <field name="x_garden_orientation" invisible="not x_garden"/>
+                                <field name="x_total_area"/>
                             </group>
                         </page>
                          <page string="Offers">
