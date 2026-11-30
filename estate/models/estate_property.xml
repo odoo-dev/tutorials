@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
     <!-- Model -->
@@ -8,6 +9,13 @@
     </record>
 
     <!-- Fields -->
+
+    <record id="field_estate_property_api_published" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_api_published</field>
+        <field name="field_description">Publishable to API?</field>
+        <field name="ttype">boolean</field>
+    </record>
 
     <record id="field_estate_property_name" model="ir.model.fields">
         <field name="model_id" ref="estate.model_estate_property" />
@@ -103,7 +111,67 @@
         <field name="ttype">selection</field>
     </record>
 
-    <!-- Garden orientation selection options -->
+    <!-- Relational fields -->
+
+    <record id="field_estate_property_partner_id" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_partner_id</field>
+        <field name="field_description">Customer</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.partner</field>
+    </record>
+
+    <record id="field_estate_property_user_id" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_user_id</field>
+        <field name="field_description">Salesperson</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">res.users</field>
+    </record>
+
+    <record id="field_estate_property_type_id" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_property_type_id</field>
+        <field name="field_description">Property type</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">x_estate.property.type</field>
+        <field name="required">True</field>
+        <field name="on_delete">restrict</field>
+    </record>
+
+    <record id="field_estate_property_tag_ids" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_property_tag_ids</field>
+        <field name="field_description">Property tags</field>
+        <field name="ttype">many2many</field>
+        <field name="relation">x_estate.property.tag</field>
+    </record>
+
+    <record id="field_estate_property_offer_ids" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_property_offer_ids</field>
+        <field name="field_description">Property offers</field>
+        <field name="ttype">one2many</field>
+        <field name="relation">x_estate.property.offer</field>
+        <field name="relation_field">x_property_id</field>
+    </record>
+
+    <record id="field_estate_property_total_area" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_total_area</field>
+        <field name="field_description">Total Area</field>
+        <field name="ttype">float</field>
+        <field name="depends">x_living_area,x_garden_area</field>
+        <field name="readonly">True</field>
+        <field name="store">False</field>
+        <field name="compute"><![CDATA[
+for property in self:
+    property['x_total_area'] = property.x_living_area + property.x_garden_area
+        ]]>
+        </field>
+    </record>
+
+    <!-- Selection options -->
 
     <record id="field_selection_estate_property_garden_orientation_north" model="ir.model.fields.selection">
         <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
@@ -127,5 +195,26 @@
         <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
         <field name="name">East</field>
         <field name="value">east</field>
+    </record>
+
+    <!-- Default field values -->
+
+    <record id="default_estate_property_api_published" model="ir.default">
+        <field name="field_id" ref="estate.field_estate_property_api_published" />
+        <field name="json_value">false</field>
+    </record>
+
+    <!-- Actions -->
+
+    <record id="action_x_estate_property_refuse_all_offers" model="ir.actions.server">
+        <field name="name">Refuse all offers</field>
+        <field name="model_id" ref="estate.model_estate_property"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="estate.model_estate_property"/>
+        <field name="binding_view_types">tree,form</field>
+        <field name="code"><![CDATA[
+    for property in records:
+        property.x_property_offer_ids.write({'x_status': 'refused'})
+        ]]></field>
     </record>
 </odoo>

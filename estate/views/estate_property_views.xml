@@ -1,3 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <record id="estate_property_action" model="ir.actions.act_window">
         <field name="name">Properties</field>
@@ -15,23 +16,42 @@
                         <h1>
                             <field name="x_name" placeholder="New Property"/>
                         </h1>
+                        <field name="x_api_published"/>
+                        <field name="x_property_tag_ids" widget="many2many_tags"/>
                     </div>
                     <group>
                         <group>
-                            <field name="x_description"/>
-                            <field name="x_selling_price"/>
                             <field name="x_postcode"/>
                             <field name="x_date_availability"/>
+                            <field name="x_property_type_id"/>
+                        </group>
+                        <group>
                             <field name="x_expected_price"/>
-                            <field name="x_bedrooms"/>
-                            <field name="x_living_area"/>
-                            <field name="x_facades"/>
-                            <field name="x_garage"/>
-                            <field name="x_garden"/>
-                            <field name="x_garden_area"/>
-                            <field name="x_garden_orientation"/>
+                            <field name="x_selling_price"/>
+                            <field name="x_partner_id"/>
+                            <field name="x_user_id"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Description">
+                            <group>
+                                <group>
+                                    <field name="x_description"/>
+                                    <field name="x_bedrooms"/>
+                                    <field name="x_living_area"/>
+                                    <field name="x_facades"/>
+                                    <field name="x_garage"/>
+                                    <field name="x_garden"/>
+                                    <field name="x_garden_area"/>
+                                    <field name="x_garden_orientation"/>
+                                    <field name="x_total_area"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Offers">
+                            <field name="x_property_offer_ids"/>
+                        </page>
+                    </notebook>
                 </sheet>
             </form>
         </field>
