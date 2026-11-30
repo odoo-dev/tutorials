@@ -57,6 +57,11 @@
                                 <field name="x_garden_orientation" invisible="not x_garden"/>
                             </group>
                         </page>
+                         <page string="Offers">
+                            <group>
+                                <field name="x_offer_ids"/>
+                            </group>
+                        </page>
                     </notebook>
                 </sheet>
             </form>
