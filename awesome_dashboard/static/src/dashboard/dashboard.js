@@ -16,10 +16,28 @@ class AwesomeDashboard extends Component {
     action = usePlugin(ActionPlugin);
 
     items = dashboardItems.items;
+    dashboardItems = dashboardItems;
 
     setup() {
         providePlugins([ReportingPlugin]);
         this.reporting = usePlugin(ReportingPlugin);
+        // this.initializeSettingsRegistry();
+    }
+
+    openSettings() {
+
+    }
+
+    initializeSettingsRegistry() {
+        // TODO - this localStorage is useless for me given the way I do things
+        localStorage.setItem('settings', {});
+        for (const item of this.items()) {
+            localStorage.getItem('settings').push({key: item.id, value: item.display()});
+        }
+    }
+
+    toggleDisplayItem(key) {
+        this.dashboardItems.get(key).display.set( !this.dashboardItems.get(key).display() );
     }
 
     openCustomersView() {

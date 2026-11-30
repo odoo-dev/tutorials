@@ -6,13 +6,23 @@
         <t t-set-slot="control-panel-buttons">
             <button class="btn btn-primary" t-on-click="this.openCustomersView">Customers</button>
             <button class="btn btn-primary" t-on-click="this.openLeads">Leads</button>
+            <button class="btn btn-secondary" t-on-click="this.openSettings">Settings</button>
         </t>
         <div class="d-flex flex-wrap" t-if="stats()">
             <t t-foreach="this.items()" t-as="item" t-key="item.id">
-                <DashboardItem size="item.size || 1">
-                    <t t-set="itemProp" t-value="item.props ? item.props(stats()) : {'data': stats()}"/>
-                    <t t-component="item.Component" t-props="itemProp"/>
-                </DashboardItem>
+                <button class="btn btn-secondary" t-on-click="() => this.toggleDisplayItem(item.id)">
+                    <t t-out="item.description"/>
+                </button>
+            </t>
+        </div>
+        <div class="d-flex flex-wrap" t-if="stats()">
+            <t t-foreach="this.items()" t-as="item" t-key="item.id">
+                <t t-if="item.display()">
+                    <DashboardItem size="item.size || 1">
+                        <t t-set="itemProp" t-value="item.props ? item.props(stats()) : {'data': stats()}"/>
+                        <t t-component="item.Component" t-props="itemProp"/>
+                    </DashboardItem>
+                </t>
             </t>
         </div>
         </Layout>
