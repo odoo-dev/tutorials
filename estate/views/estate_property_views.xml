@@ -34,10 +34,14 @@
                         <group>
                             <field name="x_postcode"/>
                             <field name="x_date_availability"/>
+                            <field name="x_property_type_id"/>
+                            <field name="x_tag_ids" widget="many2many_tags"/>
                         </group>
                         <group>
                             <field name="x_expected_price"/>
                             <field name="x_selling_price"/>
+                            <field name="x_partner_id"/>
+                            <field name="x_user_id"/>
                         </group>
                     </group>
                     <notebook>
