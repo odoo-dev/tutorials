@@ -9,8 +9,11 @@
         'base'
     ],
     'data': [
+        'models/estate_property.xml',
+
         'security/ir.access.csv',
 
-        'models/estate_property.xml',
+        'views/estate_property_views.xml',
+        'views/estate_menu_views.xml',
     ],
 }

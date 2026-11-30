@@ -5,14 +5,14 @@
         <field name="model">x_estate.property</field>
         <field name="arch" type="xml">
             <search string="Estate property">
-                <field name="name"/>
-                <field name="postcode"/>
-                <field name="expected_price" filter_domain="[('expected_price', '>=', self)]"/>
-                <field name="bedrooms"/>
-                <field name="facades"/>
-                <field name="living_area" filter_domain="[('living_area', '>=', self)]"/>
+                <field name="x_name"/>
+                <field name="x_postcode"/>
+                <field name="x_expected_price" filter_domain="[('x_expected_price', '>=', self)]"/>
+                <field name="x_bedrooms"/>
+                <field name="x_facades"/>
+                <field name="x_living_area" filter_domain="[('x_living_area', '>=', self)]"/>
                 <group>
-                    <filter string="Postcode" name="postcode_filter" context="{'group_by':'postcode', 'residual_visible':True}"/>
+                    <filter string="Postcode" name="postcode_filter" context="{'group_by':'x_postcode', 'residual_visible':True}"/>
                 </group>
             </search>
         </field>
@@ -25,32 +25,32 @@
             <form string="Real Estate Property">
                 <sheet>
                     <div class="oe_title">
-                        <label for="name"/>
+                        <label for="x_name"/>
                         <h1>
-                            <field name="name"/>
+                            <field name="x_name"/>
                         </h1>
                     </div>
                     <group>
                         <group>
-                            <field name="postcode"/>
-                            <field name="date_availability"/>
+                            <field name="x_postcode"/>
+                            <field name="x_date_availability"/>
                         </group>
                         <group>
-                            <field name="expected_price"/>
-                            <field name="selling_price"/>
+                            <field name="x_expected_price"/>
+                            <field name="x_selling_price"/>
                         </group>
                     </group>
                     <notebook>
                         <page string="Description">
                             <group>
-                                <field name="description"/>
-                                <field name="bedrooms"/>
-                                <field name="living_area"/>
-                                <field name="facades"/>
-                                <field name="garage"/>
-                                <field name="garden"/>
-                                <field name="garden_area" invisible="not garden"/>
-                                <field name="garden_orientation" invisible="not garden"/>
+                                <field name="x_description"/>
+                                <field name="x_bedrooms"/>
+                                <field name="x_living_area"/>
+                                <field name="x_facades"/>
+                                <field name="x_garage"/>
+                                <field name="x_garden"/>
+                                <field name="x_garden_area" invisible="not x_garden"/>
+                                <field name="x_garden_orientation" invisible="not x_garden"/>
                             </group>
                         </page>
                     </notebook>
@@ -63,14 +63,14 @@
         <field name="name">estate.property.view.list</field>
         <field name="model">x_estate.property</field>
         <field name="arch" type="xml">
-            <list string="Properties" default_order="name">
-                <field name="name"/>
-                <field name="postcode"/>
-                <field name="bedrooms" optional="hide"/>
-                <field name="living_area"/>
-                <field name="expected_price"/>
-                <field name="selling_price"/>
-                <field name="date_availability" optional="hide"/>
+            <list string="Properties" default_order="x_name">
+                <field name="x_name"/>
+                <field name="x_postcode"/>
+                <field name="x_bedrooms" optional="hide"/>
+                <field name="x_living_area"/>
+                <field name="x_expected_price"/>
+                <field name="x_selling_price"/>
+                <field name="x_date_availability" optional="hide"/>
             </list>
         </field>
     </record>

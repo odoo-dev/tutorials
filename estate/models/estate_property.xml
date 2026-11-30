@@ -100,24 +100,24 @@
         <field name="ttype">selection</field>
     </record>
     <record id="field_real_estate_property_garden_orientation_north" model="ir.model.fields.selection">
-        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="field_id" ref="field_real_estate_property_garden_orientation" />
         <field name="name">North</field>
-        <field name="value">north</field>
+        <field name="value">1</field>
+    </record>
+        <record id="field_real_estate_property_garden_orientation_east" model="ir.model.fields.selection">
+        <field name="field_id" ref="field_real_estate_property_garden_orientation" />
+        <field name="name">East</field>
+        <field name="value">2</field>
     </record>
     <record id="field_real_estate_property_garden_orientation_south" model="ir.model.fields.selection">
-        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="field_id" ref="field_real_estate_property_garden_orientation" />
         <field name="name">South</field>
-        <field name="value">south</field>
-    </record>
-    <record id="field_real_estate_property_garden_orientation_east" model="ir.model.fields.selection">
-        <field name="field_id">field_real_estate_property_garden_orientation</field>
-        <field name="name">East</field>
-        <field name="value">east</field>
+        <field name="value">3</field>
     </record>
     <record id="field_real_estate_property_garden_orientation_west" model="ir.model.fields.selection">
-        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="field_id" ref="field_real_estate_property_garden_orientation" />
         <field name="name">West</field>
-        <field name="value">west</field>
+        <field name="value">4</field>
     </record>
 
     <!-- Default values -->
