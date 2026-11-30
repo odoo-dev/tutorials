@@ -35,4 +35,94 @@
         <field name="field_description">Postcode</field>
         <field name="ttype">char</field>
     </record>
+
+    <record id="field_real_estate_property_date_availability" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_date_availability</field>
+        <field name="field_description">Date of Availability</field>
+        <field name="ttype">date</field>
+    </record>
+
+    <record id="field_real_estate_property_expected_price" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_expected_price</field>
+        <field name="field_description">Expected Price</field>
+        <field name="ttype">float</field>
+        <field name="required">True</field>
+    </record>
+
+    <record id="field_real_estate_property_bedrooms" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_bedrooms</field>
+        <field name="field_description">Bedrooms</field>
+        <field name="ttype">integer</field>
+    </record>
+
+    <record id="field_real_estate_property_living_area" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_living_area</field>
+        <field name="field_description">Living Area</field>
+        <field name="ttype">integer</field>
+    </record>
+
+    <record id="field_real_estate_property_facades" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_facades</field>
+        <field name="field_description">Facades</field>
+        <field name="ttype">integer</field>
+    </record>
+
+    <record id="field_real_estate_property_garage" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_garage</field>
+        <field name="field_description">Garage</field>
+        <field name="ttype">boolean</field>
+    </record>
+
+    <record id="field_real_estate_property_garden" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_garden</field>
+        <field name="field_description">Garden</field>
+        <field name="ttype">boolean</field>
+    </record>
+
+    <record id="field_real_estate_property_garden_area" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_garden_area</field>
+        <field name="field_description">Garden Area</field>
+        <field name="ttype">integer</field>
+    </record>
+
+    <record id="field_real_estate_property_garden_orientation" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_real_estate_property" />
+        <field name="name">x_garden_orientation</field>
+        <field name="field_description">Garden Orientation</field>
+        <field name="ttype">selection</field>
+    </record>
+    <record id="field_real_estate_property_garden_orientation_north" model="ir.model.fields.selection">
+        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="name">North</field>
+        <field name="value">north</field>
+    </record>
+    <record id="field_real_estate_property_garden_orientation_south" model="ir.model.fields.selection">
+        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="name">South</field>
+        <field name="value">south</field>
+    </record>
+    <record id="field_real_estate_property_garden_orientation_east" model="ir.model.fields.selection">
+        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="name">East</field>
+        <field name="value">east</field>
+    </record>
+    <record id="field_real_estate_property_garden_orientation_west" model="ir.model.fields.selection">
+        <field name="field_id">field_real_estate_property_garden_orientation</field>
+        <field name="name">West</field>
+        <field name="value">west</field>
+    </record>
+
+    <!-- Default values -->
+    <record id="default_real_estate_property_selling_price" model="ir.default">
+        <field name="field_id" ref="estate.field_real_estate_property_selling_price" />
+        <field name="json_value">100000</field>
+    </record>
 </odoo>
