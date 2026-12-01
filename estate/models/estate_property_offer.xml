@@ -23,12 +23,12 @@
     <record id="field_real_estate_property_offer_state_accepted" model="ir.model.fields.selection">
         <field name="field_id" ref="field_real_estate_property_offer_state" />
         <field name="name">Accepted</field>
-        <field name="value">1</field>
+        <field name="value">accepted</field>
     </record>
     <record id="field_real_estate_property_offer_state_refused" model="ir.model.fields.selection">
         <field name="field_id" ref="field_real_estate_property_offer_state" />
         <field name="name">Refused</field>
-        <field name="value">2</field>
+        <field name="value">refused</field>
     </record>
 
     <record id="field_real_estate_property_offer_partner_id" model="ir.model.fields">

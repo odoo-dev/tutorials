@@ -14,6 +14,7 @@
         'models/estate_property.xml',
         'models/estate_property_offer.xml',
         'models/estate_property_o2m_link.xml',
+        'models/estate_property_actions.xml',
 
         'security/ir.access.csv',
 

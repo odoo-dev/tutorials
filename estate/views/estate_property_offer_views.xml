@@ -25,6 +25,7 @@
                 <field name="x_price"/>
                 <field name="x_state"/>
                 <field name="x_partner_id"/>
+                <button name="estate.action_estate_property_offer_accept" type="action" string="Accept"/>
             </list>
         </field>
     </record>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_estate_property_refuse_all_offers" model="ir.actions.server">
+        <field name="name">Refuse all offers</field>
+        <field name="model_id" ref="estate.model_real_estate_property"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="estate.model_real_estate_property"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="code"><![CDATA[
+for property in records:
+    property.x_offer_ids.write({'x_state': 'refused'})
+        ]]></field>
+    </record>
+
+    <record id="action_estate_property_offer_accept" model="ir.actions.server">
+        <field name="name">Accept this offer</field>
+        <field name="model_id" ref="estate.model_real_estate_property_offer"/>
+        <field name="state">code</field>
+        <field name="binding_model_id" ref="estate.model_real_estate_property_offer"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="code"><![CDATA[
+for offer in records:
+    # Mark all other offers as refused
+    offer.x_property_id.x_offer_ids.write({'x_state': 'refused'})
+    
+    offer.write({'x_state': 'accepted'})
+    offer.x_property_id.write({'x_selling_price': offer.x_price})
+    offer.x_property_id.write({'x_partner_id': offer.x_partner_id})
+        ]]></field>
+    </record>
+</odoo>
