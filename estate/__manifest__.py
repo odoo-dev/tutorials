@@ -8,6 +8,7 @@
     "depends": [
         "base",
         "base_import_module",
+        "base_automation",
     ],
     "data": [
         "models/estate_property_type.xml",

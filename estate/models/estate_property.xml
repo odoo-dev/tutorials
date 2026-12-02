@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <odoo>
-
     <!-- Model -->
 
     <record id="model_estate_property" model="ir.model">
@@ -129,6 +128,14 @@
         <field name="relation">res.users</field>
     </record>
 
+    <record id="field_estate_sale_order_id" model="ir.model.fields">
+        <field name="model_id" ref="estate.model_estate_property" />
+        <field name="name">x_sale_order_id</field>
+        <field name="field_description">Sale Order</field>
+        <field name="ttype">many2one</field>
+        <field name="relation">sale.order</field>
+    </record>
+
     <record id="field_estate_property_type_id" model="ir.model.fields">
         <field name="model_id" ref="estate.model_estate_property" />
         <field name="name">x_property_type_id</field>
@@ -164,7 +171,9 @@
         <field name="depends">x_living_area,x_garden_area</field>
         <field name="readonly">True</field>
         <field name="store">False</field>
-        <field name="compute"><![CDATA[
+        <field
+            name="compute"
+        ><![CDATA[
 for property in self:
     property['x_total_area'] = property.x_living_area + property.x_garden_area
         ]]>
@@ -173,26 +182,38 @@ for property in self:
 
     <!-- Selection options -->
 
-    <record id="field_selection_estate_property_garden_orientation_north" model="ir.model.fields.selection">
-        <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
+    <record
+        id="field_selection_estate_property_garden_orientation_north"
+        model="ir.model.fields.selection"
+    >
+        <field name="field_id" ref="estate.field_estate_property_garden_orientation" />
         <field name="name">North</field>
         <field name="value">north</field>
     </record>
 
-    <record id="field_selection_estate_property_garden_orientation_south" model="ir.model.fields.selection">
-        <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
+    <record
+        id="field_selection_estate_property_garden_orientation_south"
+        model="ir.model.fields.selection"
+    >
+        <field name="field_id" ref="estate.field_estate_property_garden_orientation" />
         <field name="name">South</field>
         <field name="value">south</field>
     </record>
 
-    <record id="field_selection_estate_property_garden_orientation_west" model="ir.model.fields.selection">
-        <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
+    <record
+        id="field_selection_estate_property_garden_orientation_west"
+        model="ir.model.fields.selection"
+    >
+        <field name="field_id" ref="estate.field_estate_property_garden_orientation" />
         <field name="name">West</field>
         <field name="value">west</field>
     </record>
 
-    <record id="field_selection_estate_property_garden_orientation_east" model="ir.model.fields.selection">
-        <field name="field_id" ref="estate.field_estate_property_garden_orientation"/>
+    <record
+        id="field_selection_estate_property_garden_orientation_east"
+        model="ir.model.fields.selection"
+    >
+        <field name="field_id" ref="estate.field_estate_property_garden_orientation" />
         <field name="name">East</field>
         <field name="value">east</field>
     </record>
@@ -208,13 +229,48 @@ for property in self:
 
     <record id="action_x_estate_property_refuse_all_offers" model="ir.actions.server">
         <field name="name">Refuse all offers</field>
-        <field name="model_id" ref="estate.model_estate_property"/>
+        <field name="model_id" ref="estate.model_estate_property" />
         <field name="state">code</field>
-        <field name="binding_model_id" ref="estate.model_estate_property"/>
+        <field name="binding_model_id" ref="estate.model_estate_property" />
         <field name="binding_view_types">tree,form</field>
-        <field name="code"><![CDATA[
+        <field
+            name="code"
+        ><![CDATA[
     for property in records:
         property.x_property_offer_ids.write({'x_status': 'refused'})
         ]]></field>
+    </record>
+
+    <record id="action_x_estate_property_create_from_sale_order" model="ir.actions.server">
+        <field name="name">Create property from sale order</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="state">code</field>
+        <field
+            name="code"
+        ><![CDATA[
+    for order in records:
+        property_type = env['x_estate.property.type'].sudo().search([('x_name', '=', 'Other')], limit=1)
+        property = env['x_estate.property'].sudo().create({
+            'x_name': order.name,
+            'x_expected_price': 0,
+            'x_selling_price': 0,
+            'x_sale_order_id': order.id,
+            'x_property_type_id': property_type.id,
+        })
+        ]]></field>
+    </record>
+
+    <!-- Automation Rules -->
+
+    <record id="automation_rule_x_estate_property_create_from_sale_order" model="base.automation">
+        <field name="name">Create property from sale order</field>
+        <field name="model_id" ref="sale.model_sale_order" />
+        <field name="trigger">on_state_set</field>
+        <field name="trg_selection_field_id" ref="sale.selection__sale_order__state__sale" />
+        <field name="trigger_field_ids" eval="[(4, ref('sale.field_sale_order__state'))]" />
+        <field
+            name="action_server_ids"
+            eval="[(4, ref('estate.action_x_estate_property_create_from_sale_order'))]"
+        />
     </record>
 </odoo>
