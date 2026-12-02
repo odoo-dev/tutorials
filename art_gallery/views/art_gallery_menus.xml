@@ -1,0 +1,11 @@
+<odoo>
+    <menuitem
+        id="art_gallery_menu_root"
+        name="Art Gallery"
+        web_icon="art_gallery,static/description/icon.png"
+    >
+        <menuitem id="art_gallery_artworks_menu" name="Artworks">
+            <menuitem id="art_gallery_artwork_menu_action" action="art_gallery_artwork_action" />
+        </menuitem>
+    </menuitem>
+</odoo>

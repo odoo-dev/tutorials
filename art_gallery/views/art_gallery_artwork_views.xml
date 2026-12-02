@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- ACTIONS -->
+
+    <record id="art_gallery_artwork_action" model="ir.actions.act_window">
+        <field name="name">Art Gallery Artwork</field>
+        <field name="res_model">art.gallery.artwork</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- VIEWS -->
+
+    <record id="art_gallery_artwork_view_form" model="ir.ui.view">
+        <field name="name">art.gallery.artwork.view.form</field>
+        <field name="model">art.gallery.artwork</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="title" placeholder="Title..." />
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="artist" />
+                            <field name="creation_year" />
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="art_gallery_artwork_view_list" model="ir.ui.view">
+        <field name="name">art.gallery.artwork.view.list</field>
+        <field name="model">art.gallery.artwork</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="title" />
+            </list>
+        </field>
+    </record>
+</odoo>
