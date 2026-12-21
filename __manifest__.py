@@ -1,6 +1,6 @@
 {
     "name": "Real Estate", #module name
-    "depends": ["base"], #these are the models that the load order depends on before running ur module. base is odoo's base functions
+    "depends": ["base"], #these are the modules that the load order depends on before running ur module. base is odoo's base functions
     "application": True, #marks this as application 
     "license": "LGPL-3", #without it errors occur when u run so having it is nice.
     "author": "momed",

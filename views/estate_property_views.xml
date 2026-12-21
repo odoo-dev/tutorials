@@ -38,7 +38,7 @@
                 <field name="facades"/>
                 <!-- Filters properties to only those currently available. -->
                 <filter string="Available" name="available" domain="['|', ('state', '=', 'new'), ('state', '=', 'offer_received')]"/>
-                <!-- Filters properties to only those with a specific postcode. -->
+                <!-- Group-by option: groups all properties by postcode. -->
                 <filter string="Postcode" name="postcode" context="{'group_by': 'postcode'}"/>
             </search>
         </field>
@@ -71,7 +71,7 @@
                         </group>
                         <group>
                             <field name="date_availability"/>
-                            <field name="selling_price" readonly="1"/>
+                            <field name="selling_price"/>
                             <field name="state"/>
                             <field name="best_price"/>
                         </group>

@@ -17,10 +17,10 @@ class EstateProperty(models.Model):
     #using timedelta to set the default value of the date_availability field to 90 days from today. The copy=False means that when duplicating a record, this field will not be copied. This is useful for fields that should have unique values, such as dates or identifiers.
     date_availability = fields.Date(
         copy=False,
-        default=fields.Date.today() + timedelta(days=90),
+        default=lambda self: fields.Date.today() + timedelta(days=90),
     )
     expected_price = fields.Float(required=True) #required fields must be filled in before saving the record. If not, an error will be raised.
-    selling_price = fields.Float(copy=False) #readonly fields cannot be edited by the user. They can only be set by the system. Copy=False means that when duplicating a record, this field will not be copied.
+    selling_price = fields.Float(readonly=True, copy=False) #readonly fields cannot be edited by the user. They can only be set by the system. Copy=False means that when duplicating a record, this field will not be copied.
     bedrooms = fields.Integer(default = 2) #deafult placeholder value for the field.
     living_area = fields.Integer(string = "Living Area (SQM)") #string is used for label naming
     facades = fields.Integer()
