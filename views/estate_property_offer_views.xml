@@ -1,37 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-
     <record id="estate_property_offer_view_list" model="ir.ui.view">
         <field name="name">estate.property.offer.list</field>
         <field name="model">estate.property.offer</field>
         <field name="arch" type="xml">
-            <list>
-                <field name="partner_id"/>
-                <field name="property_id"/>
-                <field name="price"/>
-                <field name="status"/>
+            <list editable="bottom" default_order="price desc" decoration-danger="status == 'refused'" decoration-success="status == 'accepted'">
+                <field name="partner_id" width="200"/>
+                <field name="validity" width="100"/>
+                <field name="date_deadline" width="100"/>
+                <field name="price" width="100"/>
+                <field name="property_id" column_invisible="False"/>
+                <!-- <field name="status" width="100" invisible="True"/> -->
+
+                <!--Buttons here links to actual methods-->
+                <button name="action_accept_offer" type="object" icon="check" string="Accept"/>
+                <button name="action_refuse_offer" type="object" icon="close" string="Refuse"/>
+
+                <!--Buttons here just links to actions-->
+                <button type="action" name="%(estate.estate_property_type_action)d" icon="list_alt" string="Types"/>
+                <button type="action" name="%(estate.estate_property_tag_action)d" icon="tag" string="Tags"/>
             </list>
         </field>
-    </record>
-
-    <record id="estate_property_offer_view_form" model="ir.ui.view">
-        <field name="name">estate.property.offer.form</field>
-        <field name="model">estate.property.offer</field>
-        <field name="arch" type="xml">
-            <form create="true" edit="false" delete="true">
-                <group>
-                    <field name="partner_id"/>
-                    <field name="property_id"/>
-                    <field name="price"/>
-                    <field name="status"/>
-                </group>
-            </form>
-        </field>
-    </record>
-
-    <record id="estate_property_offer_action" model="ir.actions.act_window">
-        <field name="name">Property Offers</field>
-        <field name="res_model">estate.property.offer</field>
-        <field name="view_mode">list,form</field>
     </record>
 </odoo>

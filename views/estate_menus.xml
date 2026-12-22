@@ -36,12 +36,5 @@
         action="estate_property_tag_action"
         sequence="20"
     />
-
-    <menuitem
-        id="estate_menu_property_offers"
-        name="Property Offers"
-        parent="estate_menu_settings"
-        action="estate_property_offer_action"
-        sequence="30"
-    />
+    
 </odoo>
