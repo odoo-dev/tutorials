@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem
+        id="estate_menu_root"
+        name="Real Estate"
+        sequence="10"
+    >
+        <menuitem
+            id="estate_menu_properties"
+            name="Properties"
+            action="estate_property_action"
+            sequence="10"
+        />
+
+        <menuitem
+            id="estate_menu_settings"
+            name="Settings"
+            sequence="20"
+        >
+            <menuitem
+                id="estate_property_types_menu_action"
+                name="Property Types"
+                action="estate_property_type_action"
+                sequence="10"
+            />
+
+            <menuitem
+                id="estate_menu_property_tags"
+                name="Property Tags"
+                action="estate_property_tag_action"
+                sequence="20"
+            />
+        </menuitem>
+    </menuitem>
+</odoo>
