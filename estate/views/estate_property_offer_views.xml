@@ -11,7 +11,6 @@
                 <field name="price" width="100"/>
                 <field name="property_id" column_invisible="False"/>
                 <field name="property_type_id"/>
-                <!-- <field name="status" width="100" invisible="True"/> -->
 
                 <!--Buttons here links to actual methods-->
                 <button name="action_accept_offer" type="object" icon="check" string="Accept"/>
