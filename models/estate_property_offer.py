@@ -5,7 +5,7 @@ from odoo.exceptions import ValidationError
 class EstatePropertyOffer(models.Model):
     _name = 'estate.property.offer'
     _description = 'Real Estate Property Offer'
-    _order ="price desc"
+    _order = "price desc, id"
 
     price = fields.Float()
     status = fields.Selection([
@@ -15,11 +15,10 @@ class EstatePropertyOffer(models.Model):
 
     partner_id = fields.Many2one('res.partner', string="Buyer", required=True)
     property_id = fields.Many2one('estate.property', required=True)
-    property_type_id = fields.Many2one('estate.property.type',related='property_id.property_type_id',store=True)
+    property_type_id = fields.Many2one('estate.property.type', related='property_id.property_type_id', store=True)
 
     validity = fields.Integer(default=7)
-    
-    
+
     date_deadline = fields.Date(compute='_compute_date_deadline', inverse='_inverse_date_deadline', store=True)
 
     _check_offer_price = models.Constraint(
@@ -27,7 +26,7 @@ class EstatePropertyOffer(models.Model):
         'Best price must be greater than or equal to 0.',
     )
 
-    #---------------------------------Compute and Inverse Methods---------------------------------
+    # ---------------------------------Compute and Inverse Methods---------------------------------
     @api.depends('create_date', 'validity')
     def _compute_date_deadline(self):
         for offer in self:
@@ -36,24 +35,24 @@ class EstatePropertyOffer(models.Model):
 
     def _inverse_date_deadline(self):
         for offer in self:
-            creation_date = offer.create_date or fields.Datetime.now() #create date can be false if the record is not yet created. In that case, we use the current date and time.
+            creation_date = offer.create_date or fields.Datetime.now()  # create date can be false if the record is not yet created. In that case, we use the current date and time.
             offer.validity = (offer.date_deadline - fields.Date.to_date(creation_date)).days
 
-    #---------------------------------CRUD Methods---------------------------------
-    #what if two offers are created in one batch are they gonna get validated against each other? this doesn't handle parallel records i guess
-    #setting offer received without a condition can overwrite another state on any property. i guess its not ready for production and i can't figure a fix nw.
+    # ---------------------------------CRUD Methods---------------------------------
+    # what if two offers are created in one batch are they gonna get validated against each other? this doesn't handle parallel records i guess
+    # setting offer received without a condition can overwrite another state on any property. i guess its not ready for production and i can't figure a fix nw.
     @api.model_create_multi
     def create(self, vals_list):
         for vals in vals_list:
             property_record = self.env["estate.property"].browse(
-                vals["property_id"]
+                vals["property_id"],
             )
 
             existing_prices = property_record.property_offer_ids.mapped("price")
 
             if existing_prices and vals["price"] < max(existing_prices):
                 raise ValidationError(
-                    "An offer cannot be lower than an existing offer."
+                    self.env._("An offer cannot be lower than an existing offer."),
                 )
 
         offers = super().create(vals_list)
@@ -61,7 +60,7 @@ class EstatePropertyOffer(models.Model):
 
         return offers
 
-    #---------------------------------Action Buttons---------------------------------
+    # ---------------------------------Action Buttons---------------------------------
     def action_accept_offer(self):
         for offer in self:
             estate_property = offer.property_id

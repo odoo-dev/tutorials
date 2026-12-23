@@ -4,7 +4,7 @@ from odoo import fields, models
 class EstatePropertyTag(models.Model):
     _name = "estate.property.tag"
     _description = "Real Estate Property Tag"
-    _order ="name desc"
+    _order = "name desc, id"
 
     name = fields.Char(required=True)
     color = fields.Integer()
