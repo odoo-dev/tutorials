@@ -67,9 +67,11 @@ class EstatePropertyOffer(models.Model):
             # Refuse every other offer on this property
             (estate_property.property_offer_ids - offer).write({"status": "refused"})
             offer.status = "accepted"
-            estate_property.state = "offer_accepted"
-            estate_property.buyer_id = offer.partner_id      # the offer's partner is the BUYER
-            estate_property.selling_price = offer.price
+            estate_property.write({
+                "state": "offer_accepted",
+                "buyer_id": offer.partner_id.id,   # write() needs the id
+                "selling_price": offer.price,
+            })
         return True
 
     def action_refuse_offer(self):

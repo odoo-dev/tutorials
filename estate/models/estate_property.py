@@ -125,7 +125,7 @@ class EstateProperty(models.Model):
         for record in self:
             if record.state == "canceled":
                 raise UserError(self.env._("Canceled properties cannot be sold."))
-            record.state = "sold"
+        self.state = "sold"
         return True
 
     def action_change_status_cancelled(self):
