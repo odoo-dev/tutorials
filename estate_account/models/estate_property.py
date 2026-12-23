@@ -12,12 +12,12 @@ class EstateProperty(models.Model):
                 "move_type": "out_invoice",
                 "invoice_line_ids": [
                     Command.create({
-                        "name": "6% of the selling price",
+                        "name": self.env._("6% of the selling price"),
                         "quantity": 1,
                         "price_unit": record.selling_price * 0.06,
                     }),
                     Command.create({
-                        "name": "Administrative fees",
+                        "name": self.env._("Administrative fees"),
                         "quantity": 1,
                         "price_unit": 100.0,
                     }),
