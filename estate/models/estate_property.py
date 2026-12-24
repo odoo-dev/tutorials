@@ -10,11 +10,12 @@ class EstateProperty(models.Model):
     _name = "estate.property"  # Dots become _
     _description = "Real Estate Property"
     _order = "id asc"
+    _inherit = ['mail.thread', 'mail.activity.mixin']
 
     # Fields are the columns in the database table. The name of the field is the column name. The type of the field is the column type. The string is the column label. The required is whether the column is required or not. The default is the default value of the column. The readonly is whether the column is readonly or not. The copy is whether the column is copied when duplicating a record or not.
     name = fields.Char(required=True, string="Title")
-    description = fields.Text(string="Description")
-    postcode = fields.Char(string="Postcode")
+    description = fields.Text()
+    postcode = fields.Char()
 
     # using timedelta to set the default value of the date_availability field to 90 days from today. The copy=False means that when duplicating a record, this field will not be copied. This is useful for fields that should have unique values, such as dates or identifiers.
     date_availability = fields.Date(
@@ -46,18 +47,20 @@ class EstateProperty(models.Model):
 
     # Relatinships area
     # many2ONE relations suffix _id is used to indicate that this field is a many2one relation. The string is the label of the field.
-    property_type_id = fields.Many2one("estate.property.type", string="Property Type")
-    owner_id = fields.Many2one("res.partner", string="Owner")
-    buyer_id = fields.Many2one("res.partner", string="Buyer")
+    # why are we doing each relations?
+    # property_type_id is a many2one relation to the estate.property.type model. This means that each property can have one type, and each type can have many properties. The string is the label of the field.
+    property_type_id = fields.Many2one("estate.property.type")
+    owner_id = fields.Many2one("res.partner")
+    buyer_id = fields.Many2one("res.partner")
     salesperson_id = fields.Many2one("res.users", string="Salesman", default=lambda self: self.env.user)  # self env user gets u current user's records.
 
     # many to MANY relations suffix _ids is used to indicate that this field is a many2many relation. The string is the label of the field.
-    property_tag_ids = fields.Many2many("estate.property.tag", string="Property Tags")
+    property_tag_ids = fields.Many2many("estate.property.tag")
 
     # One2Many relations suffix _ids is used to indicate that this field is a one2MANY relation. Property ID here is called the inverse
     property_offer_ids = fields.One2many("estate.property.offer", "property_id", string="Offers")
 
-    total_area = fields.Float(string="Total Area", compute="_compute_total_area", store=True)
+    total_area = fields.Float(compute="_compute_total_area", store=True)
     best_price = fields.Float(string="Best Price Offered", compute="_compute_best_price", store=True)
 
     # ---------------------------------SQL Constraints---------------------------------
@@ -86,7 +89,7 @@ class EstateProperty(models.Model):
     # ---------------------------------Onchange Fields---------------------------------
     # the self here is a singleton. thats why we dont need to loop over onchanges.
     @api.onchange("has_garden")
-    def _onchange_garden_area(self):
+    def _onchange_has_garden(self):
         if self.has_garden:
             self.garden_area = 10
             self.garden_orientation = 'north'
@@ -95,7 +98,7 @@ class EstateProperty(models.Model):
             self.garden_orientation = False
 
     # ---------------------------------Python Constraints---------------------------------
-    @api.constrains("selling_price", "expected_price")  # EVERYTHING IS RECALCULATED UPON CHANGE OF ANY OF THESE FIELDS
+    @api.constrains("selling_price", "expected_price")  # EVERYTHING IS RE-EVALUATED UPON CHANGE OF ANY OF THESE FIELDS
     def _check_selling_price_expected_price(self):  # SELF HERE IS A RECORDSET OF ALL CHANGED RECORDS.
         for record in self:
             if (

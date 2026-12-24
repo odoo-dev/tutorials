@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- File layout: the offer action lives here, not in estate_property_offer_views.xml,
+    <!-- for the loading order: the offer action lives here, not in estate_property_offer_views.xml,
          because the type form's stat button needs it and the offer list's Types/Tags
          buttons need the type and tag actions, so the offer views load after this file. -->
     <record id="estate_property_offer_action" model="ir.actions.act_window">

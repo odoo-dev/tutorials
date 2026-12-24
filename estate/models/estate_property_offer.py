@@ -13,6 +13,9 @@ class EstatePropertyOffer(models.Model):
         ('refused', 'Refused'),
     ], copy=False)
 
+    # partner_id is the buyer of the offer
+    # property_id is the property being offered
+    # property_type_id is the type of the property being offered on
     partner_id = fields.Many2one('res.partner', string="Buyer", required=True)
     property_id = fields.Many2one('estate.property', required=True)
     property_type_id = fields.Many2one('estate.property.type', related='property_id.property_type_id', store=True)
@@ -76,11 +79,13 @@ class EstatePropertyOffer(models.Model):
 
     def action_refuse_offer(self):
         for offer in self:
-            offer.status = "refused"
+            offer.write({"status": "refused"})
             estate_property = offer.property_id
             # Only undo the sale iff this was the accepted buyer's offer
             if estate_property.buyer_id == offer.partner_id:
-                estate_property.buyer_id = False
-                estate_property.selling_price = 0
-                estate_property.state = "new"
+                estate_property.write({
+                    "buyer_id": False,
+                    "selling_price": 0,
+                    "state": "new",
+                })
         return True
